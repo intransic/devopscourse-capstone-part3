@@ -1,6 +1,4 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +41,7 @@ namespace LogiTrack.Controller
 
         // POST: api/Order
         [HttpPost]
+        [Authorize(Roles = "Manager")]
         public async Task<ActionResult<Order>> CreateOrder(Order order)
         {
             _context.Orders.Add(order);
@@ -52,6 +51,7 @@ namespace LogiTrack.Controller
 
         // PUT: api/Order/5
         [HttpPut("{id}")]
+        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> UpdateOrder(int id, Order order)
         {
             if (id != order.OrderId)
@@ -79,6 +79,7 @@ namespace LogiTrack.Controller
 
         // DELETE: api/Order/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> DeleteOrder(int id)
         {
             var order = await _context.Orders.FindAsync(id);
@@ -111,6 +112,7 @@ namespace LogiTrack.Controller
 
         // POST: api/Order/5/items/{itemId}
         [HttpPost("{orderId}/items/{itemId}")]
+        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> AddItemToOrder(int orderId, int itemId)
         {
             var order = await _context.Orders.Include(o => o.Items).FirstOrDefaultAsync(o => o.OrderId == orderId);
@@ -129,6 +131,7 @@ namespace LogiTrack.Controller
 
         // DELETE: api/Order/5/items/{itemId}
         [HttpDelete("{orderId}/items/{itemId}")]
+        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> RemoveItemFromOrder(int orderId, int itemId)
         {
             var order = await _context.Orders.Include(o => o.Items).FirstOrDefaultAsync(o => o.OrderId == orderId);

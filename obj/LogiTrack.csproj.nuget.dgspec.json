@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/ares/code/LogiTrack/LogiTrack.csproj": {}
+    "/home/ares/code/capstone/LogiTrack/LogiTrack.csproj": {}
   },
   "projects": {
-    "/home/ares/code/LogiTrack/LogiTrack.csproj": {
+    "/home/ares/code/capstone/LogiTrack/LogiTrack.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/ares/code/LogiTrack/LogiTrack.csproj",
+        "projectUniqueName": "/home/ares/code/capstone/LogiTrack/LogiTrack.csproj",
         "projectName": "LogiTrack",
-        "projectPath": "/home/ares/code/LogiTrack/LogiTrack.csproj",
+        "projectPath": "/home/ares/code/capstone/LogiTrack/LogiTrack.csproj",
         "packagesPath": "/home/ares/.nuget/packages/",
-        "outputPath": "/home/ares/code/LogiTrack/obj/",
+        "outputPath": "/home/ares/code/capstone/LogiTrack/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/ares/.nuget/NuGet/NuGet.Config"
@@ -45,19 +45,31 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[10.0.3, )"
             },
             "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
-              "version": "[10.0.3, )"
+              "version": "[10.0.4, )"
             },
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.3, )"
+            },
+            "Microsoft.IdentityModel.Tokens": {
+              "target": "Package",
+              "version": "[6.34.0, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[6.34.0, )"
             }
           },
           "imports": [

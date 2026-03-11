@@ -1,6 +1,4 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +41,7 @@ namespace LogiTrack.Controller
 
         // POST: api/Inventory
         [HttpPost]
+        [Authorize(Roles = "Manager")]
         public async Task<ActionResult<InventoryItem>> CreateInventoryItem(InventoryItem item)
         {
             _context.InventoryItems.Add(item);
@@ -53,6 +52,7 @@ namespace LogiTrack.Controller
 
         // PUT: api/Inventory/5
         [HttpPut("{id}")]
+        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> UpdateInventoryItem(int id, InventoryItem item)
         {
             if (id != item.ItemId)
@@ -79,6 +79,7 @@ namespace LogiTrack.Controller
 
         // DELETE: api/Inventory/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Manager")]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteInventoryItem(int id)
         {

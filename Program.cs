@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+
 using (var context = new LogiTrackContext())
 {
     // Add test inventory item if none exist
@@ -34,6 +36,9 @@ builder.Services.AddEndpointsApiExplorer();
 
 // register LogiTrackContext; OnConfiguring sets up SQLite
 builder.Services.AddDbContext<LogiTrackContext>();
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<LogiTrackContext>();
 
 var app = builder.Build();
 
